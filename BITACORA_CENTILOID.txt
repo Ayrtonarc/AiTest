@@ -1,0 +1,53 @@
+BITÁCORA DE EMPAREJAMIENTO CENTILOID
+====================================
+Archivo Centiloid: /home/armada/Documents/scans/Centiloid-Amyloid_Centiloid_Values/resources/csv/files/OASIS3_amyloid_centiloid.csv
+Archivo IDs base: /home/armada/Documents/Multimodaldataset/match_mri_cdr_unicos_20250603.csv
+Total de filas Centiloid: 1893
+Total de filas IDs: 1316
+Imputación: valores vacíos de Centiloid_fBP_TOT_CORTMEAN rellenados con el promedio de la clase dx1 correspondiente.
+Promedios por clase dx1:
+dx1
+0.5 in memory only                              NaN
+AD Dementia                               54.065451
+AD dem Language dysf after                      NaN
+AD dem Language dysf prior               122.806800
+AD dem Language dysf with                       NaN
+AD dem distrubed social, after            87.964300
+AD dem distrubed social, with             85.557000
+AD dem w/CVD contribut                    73.140400
+AD dem w/CVD not contrib                  40.515150
+AD dem w/PDI after AD dem not contrib     66.805400
+AD dem w/depresss, contribut                    NaN
+AD dem w/depresss, not contribut         116.218400
+AD dem w/oth (list B) contribut           17.582450
+AD dem w/oth (list B) not contrib         30.695900
+AD dem w/oth unusual features/demt on           NaN
+Cognitively normal                         7.960937
+DAT                                       81.439250
+DAT Language dysf after                  104.688700
+DLBD, primary                             -2.119400
+Dementia/PD, primary                            NaN
+Frontotemporal demt. prim                 43.492600
+Frontotemporal demt. secn                       NaN
+No dementia                                     NaN
+Non AD dem, Other primary                  8.143300
+Unc: ques. Impairment                     -6.173800
+Vascular Demt, primary                    -1.908233
+Vascular Demt, secondary                  15.745300
+uncertain dementia                        26.416710
+uncertain, possible NON AD dem                  NaN
+IDs en ambos archivos: 996
+Total de filas tras filtrar y emparejar: 996
+Primeras filas del resultado filtrado:
+    OASISID   OASIS_session_label  days_to_visit  age at visit  MMSE  memory  orient  judgment  commun  homehobb  perscare  CDRSUM  CDRTOT  dx1_code  dx2_code  dx3_code  dx4_code  dx5_code                 dx1 dx2 dx3 dx4 dx5       categoria_dx1     IDMRI                                                          MRI_path subject_id  Centiloid_fBP_TOT_CORTMEAN
+0  OAS30001  OAS30001_UDSb4_d5184           5184         79.40   NaN     0.0     0.0       0.0     0.0       0.0       0.0     0.0     0.0       1.0       NaN       NaN       NaN       NaN  Cognitively normal   A   A   A   A  Cognitively normal  OAS30001  /home/rmbk/Documents/pacientes_otros/OAS30001_Freesurfer53_d3746   OAS30001                      7.9609
+1  OAS30002  OAS30002_UDSb4_d2961           2961         75.36  29.0     0.0     0.0       0.0     0.0       0.0       0.0     0.0     0.0       1.0       NaN       NaN       NaN       NaN  Cognitively normal   A   A   A   A  Cognitively normal  OAS30002  /home/rmbk/Documents/pacientes_otros/OAS30002_Freesurfer53_d0653   OAS30002                      7.9609
+2  OAS30003  OAS30003_UDSb4_d5651           5651         74.30  30.0     0.0     0.0       0.0     0.0       0.0       0.0     0.0     0.0       1.0       NaN       NaN       NaN       NaN  Cognitively normal   A   A   A   A  Cognitively normal  OAS30003  /home/rmbk/Documents/pacientes_otros/OAS30003_Freesurfer53_d4954   OAS30003                      7.9609
+3  OAS30004  OAS30004_UDSb4_d5512           5512         70.24   NaN     0.0     0.0       0.0     0.0       0.0       0.0     0.0     0.0       1.0       NaN       NaN       NaN       NaN  Cognitively normal   A   A   A   A  Cognitively normal  OAS30004  /home/rmbk/Documents/pacientes_otros/OAS30004_Freesurfer53_d4700   OAS30004                      7.9609
+4  OAS30005  OAS30005_UDSb4_d4417           4417         60.16  27.0     0.0     0.0       0.0     0.0       0.0       0.0     0.0     0.0       1.0       NaN       NaN       NaN       NaN  Cognitively normal   A   A   A   A  Cognitively normal  OAS30005  /home/rmbk/Documents/pacientes_otros/OAS30005_Freesurfer53_d2384   OAS30005                      7.9609
+====================================
+INTERPRETACIÓN EXPERTA SOBRE VALORES NEGATIVOS DE CENTILOID:
+Los valores negativos en Centiloid indican ausencia de acumulación de beta amiloide.
+Son válidos y reflejan sujetos amiloide-negativos, especialmente en controles.
+No deben ser tratados como error, sino como parte del rango normal de la escala.
+Se recomienda mantenerlos en el análisis y documentar esta interpretación.

@@ -1,0 +1,14 @@
+# Historial de configuraciones y resultados
+# Este archivo resume los valores de balanceo usados y los resultados obtenidos
+
+# Puedes agregar aquí los resultados de cada experimento para comparar fácilmente.
+
+# Ejemplo:
+# target_counts = {0: 432, 1: 122, 2: 200, 3: 200}
+# Avg Precision: ...
+# Avg Sensitivity: ...
+# Avg AUC: ...
+# Matriz de confusión:
+# ...
+
+# Puedes copiar los resultados del log 'training_log_multimodalJUN.xlsx' aquí para visualizarlos rápidamente.

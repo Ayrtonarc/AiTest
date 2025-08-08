@@ -1,0 +1,60 @@
+BITÁCORA TÉCNICA - redneuronalv2180625.py
+Fecha: 2025-07-18
+
+---
+
+1. Propósito General
+-------------------
+Pipeline de entrenamiento para clasificación multimodal de imágenes MRI, integrando variables tabulares (CDR/CDRSUM y Centiloid) junto con imágenes, usando PyTorch. Incluye preprocesamiento, arquitectura de red, entrenamiento, evaluación y logging.
+
+2. Componentes Principales
+--------------------------
+- Dataset Multimodal (MultimodalDataset):
+  * Lee CSV principal y opcionalmente un CSV de Centiloid.
+  * Empareja por OASISID.
+  * Filtra por 8 clases de diagnóstico (categoria_dx1).
+  * Integra variables tabulares: CDR/CDRSUM y Centiloid.
+  * Devuelve imagen, vector tabular y etiqueta.
+  * Cuenta y muestra muestras por clase.
+
+- Modelo Multimodal (MultimodalNet):
+  * CNN para imágenes.
+  * MLP para variables tabulares (2 entradas: CDR/CDRSUM y Centiloid).
+  * Concatenación de features y clasificación final.
+
+- Preprocesamiento y División de Datos:
+  * Carga CSVs y directorio de imágenes.
+  * Divide el dataset en entrenamiento, validación y prueba (70/15/15).
+  * Usa random_split de PyTorch.
+
+- DataLoaders:
+  * Crea DataLoaders para cada subconjunto.
+  * Actualmente usa shuffle=True para entrenamiento (pendiente: integración de WeightedRandomSampler para balanceo).
+
+- Entrenamiento y Evaluación:
+  * Funciones train_one_epoch y eval_one_epoch.
+  * Calculan métricas: pérdida, accuracy, precisión, sensibilidad, AUC.
+  * Uso de tqdm para progreso.
+
+- Logging:
+  * Al final del entrenamiento:
+    - Calcula promedios de métricas.
+    - Muestra en terminal la cantidad de muestras por clase.
+    - Guarda resumen en un archivo Excel (training_log_multimodalJUN.xlsx).
+
+3. Características Especiales
+-----------------------------
+- Integración de Centiloid: Emparejamiento por OASISID y manejo de valores faltantes.
+- Soporte para CDR o CDRSUM: Usa la columna disponible.
+- Manejo de Clases: Filtrado estricto a 8 clases, con validación de etiquetas.
+- Logging Detallado: Muestra distribución de clases en terminal, guarda métricas clave en Excel.
+- Preparado para Balanceo: Estructura lista para integrar WeightedRandomSampler en el DataLoader de entrenamiento.
+
+4. Observaciones
+----------------
+- El pipeline está optimizado para evitar errores de rango en etiquetas y para facilitar el análisis de desbalance de clases.
+- El logging en Excel ya no incluye la distribución de clases, solo se muestra en terminal.
+- El código fuerza el uso de CPU para evitar problemas de compatibilidad con GPU antiguas.
+- El balanceo de clases mediante muestreo ponderado es el siguiente paso lógico.
+
+---
